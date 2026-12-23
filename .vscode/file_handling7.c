@@ -1,9 +1,9 @@
 #include <stdio.h>
 int main()
 {
-    FILE *ptr;
+    FILE *ptr; ptr = fopen("C:\\Users\\student\\Desktop\\FH1.txt", "r");
     char ch[1000];
-    ptr = fopen("C:\\Users\\student\\Desktop\\FH1.txt", "r");
+   
     if (ptr == NULL)
     {
         printf("error");
