@@ -1,58 +1,73 @@
-#include<stdio.h>
-#include<stdlib.h>
-#include<stdbool.h>
-struct Node{
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
+struct Node
+{
     int data;
     struct Node *next;
 };
-struct Node *head=NULL;
-struct Node *tail=NULL;
-void LinkedListCreate(int data){
-    struct Node *newnode=(struct Node *)malloc(sizeof(struct Node));
-    newnode->data=data;
-    newnode->next=NULL;
-    if(head==NULL){
-        head=newnode;
-        tail=newnode;
-    }else{
-        tail->next=newnode;
-        tail=newnode;
+struct Node *head = NULL;
+struct Node *tail = NULL;
+void LinkedListCreate(int data)
+{
+    struct Node *newnode = (struct Node *)malloc(sizeof(struct Node));
+    newnode->data = data;
+    newnode->next = NULL;
+    if (head == NULL)
+    {
+        head = newnode;
+        tail = newnode;
+    }
+    else
+    {
+        tail->next = newnode;
+        tail = newnode;
     }
 }
-bool SearchANumber(int number){
-    struct Node *temp=head;
-    bool found=false;
-    while(temp!=NULL){
-        if(temp->data==number){
-            found=true;
+bool SearchANumber(int number)
+{
+    struct Node *temp = head;
+    bool found = false;
+    while (temp != NULL)
+    {
+        if (temp->data == number)
+        {
+            found = true;
             break;
         }
-        temp=temp->next;
+        temp = temp->next;
     }
 }
-void LinkedListTraversal(){
-    struct Node *temp=head;
-    while(temp!=NULL){
-        printf("%d ",temp->data);
-        temp=temp->next;
+void LinkedListTraversal()
+{
+    struct Node *temp = head;
+    while (temp != NULL)
+    {
+        printf("%d ", temp->data);
+        temp = temp->next;
     }
 }
-int main(){
+int main()
+{
     int n;
-    scanf("%d",&n);
+    scanf("%d", &n);
     int data;
-    for(int i=0;i<n;i++){
-        scanf("%d",&data);
+    for (int i = 0; i < n; i++)
+    {
+        scanf("%d", &data);
         LinkedListCreate(data);
     }
     LinkedListTraversal();
     printf("\n");
     int number;
-    scanf("%d",&number);
-    bool result=SearchANumber(number);
-    if(result){
+    scanf("%d", &number);
+    bool result = SearchANumber(number);
+    if (result)
+    {
         printf("found");
-    }else{
+    }
+    else
+    {
         printf("not found");
     }
 }
