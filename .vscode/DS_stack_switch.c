@@ -7,12 +7,7 @@ int main()
     scanf("%d", &n);
     while (1)
     {
-        printf("\n1. Push");
-        printf("\n2. Pop");
-        printf("\n3. Peek");
-        printf("\n4. Display");
-        printf("\n5. Exit");
-        printf("\nEnter your choice: ");
+        
         scanf("%d", &choice);
         switch (choice)
         {
