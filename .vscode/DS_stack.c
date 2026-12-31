@@ -40,7 +40,7 @@ int main(){
     scanf("%d",&n);
     int data;
     for(int i=1;i<=n;i++){
-        scanf("%d",&data);
+            scanf("%d",&data);
         push(data,n);
     }
     printf("1st poped ele is: %d\n",pop());
