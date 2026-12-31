@@ -22,6 +22,9 @@ void infixtopostfix(char input[]){
     char postfix[100];
     int j=0;
     for(int i=0;input[i]!='\0';i++){
+        if(input[i]==' '){
+            continue;
+        }
         if(input[i]=='('){
             push(input[i]);
         }
@@ -54,6 +57,7 @@ void infixtopostfix(char input[]){
 while(top!=-1){
     postfix[j++]=stackarray[top--];
 }
+postfix[j]='\0';
 printf("%s",postfix);
 }
 int main(){
